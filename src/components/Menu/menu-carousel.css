@@ -1,0 +1,141 @@
+.mcarousel {
+  padding: 16px 20px 6px;
+}
+
+.mcarousel__track {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.mcarousel__card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(226, 188, 137, .28);
+  border-radius: 18px;
+  background: #211a15;
+  cursor: pointer;
+  transition: border-color .3s ease, transform .3s ease;
+}
+
+.mcarousel__card:hover {
+  border-color: rgba(233, 187, 130, .55);
+  transform: translateY(-2px);
+}
+
+/* Та же пропорция, что и у карточек блюд */
+.mcarousel__image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  background: #2a211a;
+}
+
+.mcarousel__image-wrap::after {
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(16, 12, 10, .35) 45%,
+    rgba(16, 12, 10, .96) 100%
+  );
+  content: "";
+}
+
+.mcarousel__image {
+  object-fit: cover;
+  filter: brightness(.9) saturate(.96);
+  transition: transform .6s ease;
+}
+
+.mcarousel__card:hover .mcarousel__image {
+  transform: scale(1.03);
+}
+
+.mcarousel__info {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  left: 18px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mcarousel__cat {
+  color: #dcb883;
+  font: 500 9px/1.2 "Manrope", sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.mcarousel__name {
+  margin: 0;
+  color: #fbf5ec;
+  font: 600 clamp(18px, 3.4vw, 28px)/1.1 "Cormorant Garamond", serif;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .45);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mcarousel__dots {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: flex;
+  gap: 5px;
+  z-index: 2;
+}
+
+.mcarousel__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(241, 233, 220, .35);
+  transition: background .25s ease, transform .25s ease;
+}
+
+.mcarousel__dot.is-active {
+  background: #e9bb82;
+  transform: scale(1.25);
+}
+
+.mcarousel__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(226, 188, 137, .35);
+  border-radius: 50%;
+  background: rgba(20, 16, 13, .65);
+  color: #e9bb82;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.mcarousel__nav:hover {
+  background: rgba(110, 78, 48, .78);
+  border-color: #e9bb82;
+}
+
+.mcarousel__nav--left { left: 12px; }
+.mcarousel__nav--right { right: 12px; }
+
+@media (max-width: 720px) {
+  .mcarousel { padding: 10px 14px 4px; }
+  .mcarousel__card { border-radius: 14px; }
+  .mcarousel__image-wrap { aspect-ratio: 16 / 9; }
+  .mcarousel__info { right: 14px; bottom: 10px; left: 14px; }
+  .mcarousel__name { font-size: 18px; }
+  .mcarousel__nav { width: 32px; height: 32px; }
+  .mcarousel__dots { top: 10px; right: 12px; }
+}
