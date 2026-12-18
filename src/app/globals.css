@@ -6,7 +6,7 @@
 
 html {
   width: 100%;
-  overflow-x: clip;
+  min-height: 100%;
 }
 
 html,
@@ -20,14 +20,28 @@ body {
 }
 
 body {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
   scroll-behavior: smooth;
-  background-image: linear-gradient(rgba(20, 17, 14, .62), rgba(20, 17, 14, .84)), url("/images/background.png");
+}
+
+/* Фиксированный фон, корректно работающий на iOS Safari */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(20, 17, 14, .62), rgba(20, 17, 14, .84)),
+    url("/images/background.png");
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
   background-repeat: no-repeat;
-  min-height: 100vh;
-  overflow-x: clip;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
 }
 
 .menu-tariffs {

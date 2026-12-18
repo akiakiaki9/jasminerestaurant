@@ -29,8 +29,8 @@ export const newYearMenu = {
                     name: "Холодные закуски",
                     items: [
                         { name: "Сельдь по-домашнему", description: "Отварной картофель, красный лук, бородинские гренки, сельдь в масле, лимон.", image: "/images/new-year/6.png" },
-                        { name: "Холодец", description: "", image: "/images/placeholder.png" },
-                        { name: "Тарталетки с икрой", description: "", image: "/images/placeholder.png" },
+                        { name: "Холодец", description: "", image: "/images/new-year/7.png" },
+                        { name: "Тарталетки с икрой", description: "", image: "/images/new-year/8.png" },
                     ],
                 },
                 {
