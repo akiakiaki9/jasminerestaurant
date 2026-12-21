@@ -1,73 +1,98 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap");
-
-* {
-    box-sizing: border-box;
+.jasmine-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(18, 15, 12, .72);
+    border-bottom: 1px solid rgba(226, 188, 137, .28);
 }
 
-html {
-    width: 100%;
-    min-height: 100%;
-    overflow-x: clip;
+.jasmine-navbar__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
 }
 
-html,
-body {
-    margin: 0;
-    padding: 0;
-    background: #171510;
-    color: #eee7d8;
+.jasmine-navbar__logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.jasmine-navbar__logo-main {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: #f1e9dc;
+    letter-spacing: 0.5px;
+}
+
+.jasmine-navbar__logo-sub {
     font-family: "Manrope", sans-serif;
-    -webkit-font-smoothing: antialiased;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #dcb883;
+    margin-top: 2px;
 }
 
-body {
-    position: relative;
-    min-height: 100vh;
-    min-height: 100dvh;
-    /* НЕ ставим overflow-x: hidden — на iOS он ломает fixed-фон */
-    overflow-x: clip;
+.jasmine-navbar__links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
 }
 
-/* Отдельный фиксированный слой фона */
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image:
-        linear-gradient(rgba(20, 17, 14, .62), rgba(20, 17, 14, .84)),
-        url("/images/background.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    -webkit-transform: translate3d(0, 0, 0);
-    transform: translate3d(0, 0, 0);
-    will-change: transform;
+.jasmine-navbar__link {
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #eee7d8;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.25s ease;
 }
 
-.menu-tariffs {
-    padding: 28px 20px 8px;
-    background: transparent;
+.jasmine-navbar__link:hover,
+.jasmine-navbar__link.is-active {
+    color: #e9bb82;
 }
 
-::selection {
-    background: #a78247;
-    color: #fff9ec;
+.jasmine-navbar__insta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(226, 188, 137, .45);
+    border-radius: 50%;
+    color: #eee7d8;
+    font-size: 16px;
+    transition: all 0.25s ease;
 }
 
-@media (max-width: 720px) {
-    .menu-tariffs {
-        padding: 18px 12px 4px;
+.jasmine-navbar__insta:hover {
+    background: #e9bb82;
+    color: #1c1612;
+    border-color: #e9bb82;
+}
+
+@media (max-width: 640px) {
+    .jasmine-navbar__links .jasmine-navbar__link span {
+        display: none;
     }
-}
 
-.menu-bottom-spacer {
-    height: 84px;
-}
+    .jasmine-navbar__links {
+        gap: 14px;
+    }
 
-@media (max-width: 560px) {
-    .menu-bottom-spacer {
-        height: 76px;
+    .jasmine-navbar__logo-main {
+        font-size: 22px;
     }
 }

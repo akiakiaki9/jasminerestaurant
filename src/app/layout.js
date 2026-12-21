@@ -8,7 +8,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="ru">
-      <body>{children}</body>
+      <body>
+        <div className="app-bg" aria-hidden="true" />
+        <div className="app-content">{children}</div>
+      </body>
     </html>
   );
 }

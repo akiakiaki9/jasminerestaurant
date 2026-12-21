@@ -23,16 +23,19 @@ body {
   position: relative;
   min-height: 100vh;
   min-height: 100dvh;
+  background: #171510;
   overflow-x: hidden;
-  scroll-behavior: smooth;
 }
 
-/* Фиксированный фон, корректно работающий на iOS Safari */
-body::before {
-  content: "";
+/* Фиксированный фон — всегда на весь экран, в т.ч. iPhone */
+.app-bg {
   position: fixed;
-  inset: 0;
-  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 0;
   pointer-events: none;
   background-image:
     linear-gradient(rgba(20, 17, 14, .62), rgba(20, 17, 14, .84)),
@@ -42,6 +45,14 @@ body::before {
   background-repeat: no-repeat;
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
+}
+
+/* Контент поверх фона */
+.app-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .menu-tariffs {
@@ -54,14 +65,14 @@ body::before {
   color: #fff9ec;
 }
 
+.menu-bottom-spacer {
+  height: 84px;
+}
+
 @media (max-width: 720px) {
   .menu-tariffs {
     padding: 18px 12px 4px;
   }
-}
-
-.menu-bottom-spacer {
-  height: 84px;
 }
 
 @media (max-width: 560px) {

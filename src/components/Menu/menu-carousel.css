@@ -22,7 +22,6 @@
   transform: translateY(-2px);
 }
 
-/* Та же пропорция, что и у карточек блюд */
 .mcarousel__image-wrap {
   position: relative;
   width: 100%;
@@ -34,12 +33,7 @@
 .mcarousel__image-wrap::after {
   position: absolute;
   inset: 40% 0 0;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(16, 12, 10, .35) 45%,
-    rgba(16, 12, 10, .96) 100%
-  );
+  background: linear-gradient(180deg, transparent 0%, rgba(16, 12, 10, .35) 45%, rgba(16, 12, 10, .96) 100%);
   content: "";
 }
 
@@ -127,15 +121,44 @@
   border-color: #e9bb82;
 }
 
-.mcarousel__nav--left { left: 12px; }
-.mcarousel__nav--right { right: 12px; }
+.mcarousel__nav--left {
+  left: 12px;
+}
+
+.mcarousel__nav--right {
+  right: 12px;
+}
 
 @media (max-width: 720px) {
-  .mcarousel { padding: 10px 14px 4px; }
-  .mcarousel__card { border-radius: 14px; }
-  .mcarousel__image-wrap { aspect-ratio: 16 / 9; }
-  .mcarousel__info { right: 14px; bottom: 10px; left: 14px; }
-  .mcarousel__name { font-size: 18px; }
-  .mcarousel__nav { width: 32px; height: 32px; }
-  .mcarousel__dots { top: 10px; right: 12px; }
+  .mcarousel {
+    padding: 10px 14px 4px;
+  }
+
+  .mcarousel__card {
+    border-radius: 14px;
+  }
+
+  .mcarousel__image-wrap {
+    aspect-ratio: 16 / 9;
+  }
+
+  .mcarousel__info {
+    right: 14px;
+    bottom: 10px;
+    left: 14px;
+  }
+
+  .mcarousel__name {
+    font-size: 18px;
+  }
+
+  .mcarousel__nav {
+    width: 32px;
+    height: 32px;
+  }
+
+  .mcarousel__dots {
+    top: 10px;
+    right: 12px;
+  }
 }

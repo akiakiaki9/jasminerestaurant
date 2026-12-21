@@ -26,12 +26,46 @@
     text-transform: uppercase;
 }
 
-.menu-footer__tag { margin: 9px 0 0; font-size: 11px; line-height: 1.6; color: rgba(241, 233, 220, .58); }
-.menu-footer__col h4 { margin: 0 0 10px; color: rgba(241, 233, 220, .56); font: 500 9px/1.4 "Manrope", sans-serif; letter-spacing: 1.3px; text-transform: uppercase; }
-.menu-footer__col p { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 8px; font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
-.menu-footer__col svg { flex: 0 0 auto; margin-top: 3px; color: rgba(241, 233, 220, .62); font-size: 10px; }
-.menu-footer__col a { color: inherit; text-decoration: none; }
-.menu-footer__col a:hover { color: #f1e9de; }
+.menu-footer__tag {
+    margin: 9px 0 0;
+    font-size: 11px;
+    line-height: 1.6;
+    color: rgba(241, 233, 220, .58);
+}
+
+.menu-footer__col h4 {
+    margin: 0 0 10px;
+    color: rgba(241, 233, 220, .56);
+    font: 500 9px/1.4 "Manrope", sans-serif;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.menu-footer__col p {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0 0 8px;
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.menu-footer__col svg {
+    flex: 0 0 auto;
+    margin-top: 3px;
+    color: rgba(241, 233, 220, .62);
+    font-size: 10px;
+}
+
+.menu-footer__col a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.menu-footer__col a:hover {
+    color: #f1e9de;
+}
 
 .menu-footer__bottom {
     width: min(100%, 1160px);
@@ -44,12 +78,26 @@
 }
 
 @media (max-width: 680px) {
-    .menu-footer { padding: 26px 16px 14px; }
-    .menu-footer__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
-    .menu-footer__brand { grid-column: 1 / -1; }
+    .menu-footer {
+        padding: 26px 16px 14px;
+    }
+
+    .menu-footer__inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 16px;
+    }
+
+    .menu-footer__brand {
+        grid-column: 1 / -1;
+    }
 }
 
 @media (max-width: 360px) {
-    .menu-footer__inner { grid-template-columns: minmax(0, 1fr); }
-    .menu-footer__brand { grid-column: auto; }
+    .menu-footer__inner {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .menu-footer__brand {
+        grid-column: auto;
+    }
 }

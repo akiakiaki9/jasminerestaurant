@@ -6,8 +6,7 @@
     align-items: flex-end;
     justify-content: center;
     padding: 0;
-    background: rgba(10, 8, 6, .72);
-    backdrop-filter: blur(6px);
+    background: rgba(10, 8, 6, .8);
     animation: dm-fade .2s ease;
 }
 

@@ -5,10 +5,7 @@
     left: 0;
     z-index: 40;
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-    background: linear-gradient(180deg,
-            transparent 0%,
-            rgba(16, 12, 10, .86) 38%,
-            rgba(16, 12, 10, .96) 100%);
+    background: linear-gradient(180deg, transparent 0%, rgba(16, 12, 10, .86) 38%, rgba(16, 12, 10, .96) 100%);
     pointer-events: none;
 }
 
@@ -21,8 +18,7 @@
     overflow-x: auto;
     border: 1px solid rgba(226, 188, 137, .3);
     border-radius: 999px;
-    background: rgba(24, 19, 15, .94);
-    backdrop-filter: blur(10px);
+    background: rgba(24, 19, 15, .96);
     scrollbar-width: none;
     pointer-events: auto;
 }
