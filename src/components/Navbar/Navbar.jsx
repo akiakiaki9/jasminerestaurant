@@ -3,9 +3,9 @@ import Image from "next/image";
 import { FaInstagram, FaPhoneAlt } from "react-icons/fa";
 import "./navbar.css";
 
-export default function Navbar() {
+export default function Navbar({ static: isStatic = false }) {
     return (
-        <header className="jasmine-navbar">
+        <header className={`jasmine-navbar ${isStatic ? "jasmine-navbar--static" : ""}`}>
             <div className="jasmine-navbar__inner">
                 <Link href="/" className="jasmine-navbar__logo">
                     <Image

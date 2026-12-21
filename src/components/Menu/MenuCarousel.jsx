@@ -12,10 +12,7 @@ export default function MenuCarousel({ onSelect }) {
     newYearMenu.packages.forEach((pkg) => {
       pkg.categories.forEach((cat) => {
         cat.items.forEach((item) => {
-          if (
-            item.image &&
-            item.image !== "/images/placeholder.png"
-          ) {
+          if (item.image && item.image !== "/images/placeholder.png") {
             list.push({
               ...item,
               category: cat.name,
@@ -40,10 +37,7 @@ export default function MenuCarousel({ onSelect }) {
   return (
     <section className="mcarousel">
       <div className="mcarousel__track">
-        <article
-          className="mcarousel__card"
-          onClick={() => onSelect(current)}
-        >
+        <article className="mcarousel__card" onClick={() => onSelect(current)}>
           <div className="mcarousel__image-wrap">
             <Image
               src={current.image}
@@ -52,6 +46,7 @@ export default function MenuCarousel({ onSelect }) {
               sizes="(max-width: 720px) 90vw, 520px"
               className="mcarousel__image"
               priority
+              unoptimized
             />
           </div>
 
@@ -79,6 +74,11 @@ export default function MenuCarousel({ onSelect }) {
             <FaChevronRight />
           </button>
 
+          <div className="mcarousel__caption">
+            <span className="mcarousel__cat">{current.category}</span>
+            <h3 className="mcarousel__name">{current.name}</h3>
+          </div>
+
           <div className="mcarousel__dots" aria-hidden="true">
             {dishesWithPhoto.map((_, i) => (
               <span
@@ -86,11 +86,6 @@ export default function MenuCarousel({ onSelect }) {
                 className={`mcarousel__dot ${i === index ? "is-active" : ""}`}
               />
             ))}
-          </div>
-
-          <div className="mcarousel__info">
-            <span className="mcarousel__cat">{current.category}</span>
-            <h3 className="mcarousel__name">{current.name}</h3>
           </div>
         </article>
       </div>

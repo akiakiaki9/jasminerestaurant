@@ -1,22 +1,20 @@
-import { newYearMenu } from "@/components/Menu/menu-data";
-import MenuFooter from "@/components/Menu/MenuFooter";
-import MenuHero from "@/components/Menu/MenuHero";
-import MenuExperience from "@/components/Menu/MenuExperience";
 import Navbar from "@/components/Navbar/Navbar";
+import MenuFooter from "@/components/Menu/MenuFooter";
+import RegularMenu from "@/components/Menu/RegularMenu";
+import { menu } from "@/components/Menu/menu-data";
 
 export const metadata = {
-  title: "Новогоднее меню — Jasmine Premium Restaurant",
-  description: newYearMenu.description,
+  title: "Меню — Jasmine Premium Restaurant",
+  description:
+    "Полное меню ресторана Jasmine Premium: салаты, первые и горячие блюда, паста, нарезки, национальные блюда и напитки.",
 };
 
 export default function MenuPage() {
   return (
     <>
-      <Navbar />
+      <Navbar static />
       <main className="menu-page">
-        <MenuHero />
-        <MenuExperience />
-        <div className="menu-bottom-spacer" />
+        <RegularMenu items={menu} />
       </main>
       <MenuFooter />
     </>

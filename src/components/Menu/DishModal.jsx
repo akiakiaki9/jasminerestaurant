@@ -5,6 +5,10 @@ import { useEffect } from "react";
 import { FaTimes } from "react-icons/fa";
 import "./dish-modal.css";
 
+function formatPrice(value) {
+    return value.toLocaleString("ru-RU").replace(/\u00A0/g, " ");
+}
+
 export default function DishModal({ dish, onClose }) {
     useEffect(() => {
         if (!dish) return;
@@ -19,12 +23,11 @@ export default function DishModal({ dish, onClose }) {
 
     if (!dish) return null;
 
+    const imageSrc = dish.image || "/images/placeholder.png";
+
     return (
         <div className="dish-modal" onClick={onClose}>
-            <div
-                className="dish-modal__sheet"
-                onClick={(e) => e.stopPropagation()}
-            >
+            <div className="dish-modal__sheet" onClick={(e) => e.stopPropagation()}>
                 <button
                     type="button"
                     className="dish-modal__close"
@@ -36,17 +39,24 @@ export default function DishModal({ dish, onClose }) {
 
                 <div className="dish-modal__image-wrap">
                     <Image
-                        src={dish.image}
+                        src={imageSrc}
                         alt={dish.name}
                         fill
                         sizes="(max-width: 720px) 100vw, 640px"
                         className="dish-modal__image"
+                        priority
+                        unoptimized
                     />
                 </div>
 
                 <div className="dish-modal__body">
                     <p className="dish-modal__cat">{dish.category}</p>
                     <h2 className="dish-modal__name">{dish.name}</h2>
+
+                    {typeof dish.price === "number" && (
+                        <p className="dish-modal__price">{formatPrice(dish.price)} сум</p>
+                    )}
+
                     {dish.packageName && (
                         <p className="dish-modal__pkg">Пакет {dish.packageName}</p>
                     )}
@@ -58,11 +68,13 @@ export default function DishModal({ dish, onClose }) {
                         </>
                     )}
 
-                    <div className="dish-modal__footer">
-                        <span className="dish-modal__note">
-                            Стоимость входит в новогодний пакет · на 6 персон
-                        </span>
-                    </div>
+                    {!dish.packageName && (
+                        <div className="dish-modal__footer">
+                            <span className="dish-modal__note">
+                                Цена указана за одну порцию
+                            </span>
+                        </div>
+                    )}
                 </div>
             </div>
         </div>

@@ -4,23 +4,42 @@
     z-index: 50;
     background: rgba(18, 15, 12, .72);
     border-bottom: 1px solid rgba(226, 188, 137, .28);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
 }
 
 .jasmine-navbar__inner {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 14px 20px;
+    padding: 12px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
 }
 
+/* Логотип: иконка + wordmark */
 .jasmine-navbar__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    min-width: 0;
+}
+
+.jasmine-navbar__logo-image {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.jasmine-navbar__wordmark {
     display: flex;
     flex-direction: column;
     line-height: 1;
-    text-decoration: none;
+    min-width: 0;
 }
 
 .jasmine-navbar__logo-main {
@@ -37,62 +56,93 @@
     letter-spacing: 3px;
     text-transform: uppercase;
     color: #dcb883;
-    margin-top: 2px;
+    margin-top: 3px;
 }
 
-.jasmine-navbar__links {
-    display: flex;
-    align-items: center;
-    gap: 26px;
-}
-
-.jasmine-navbar__link {
-    font-family: "Manrope", sans-serif;
-    font-size: 13px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: #eee7d8;
-    text-decoration: none;
+/* Кнопки-иконки справа */
+.jasmine-navbar__actions {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    transition: color 0.25s ease;
+    gap: 10px;
+    flex: 0 0 auto;
 }
 
-.jasmine-navbar__link:hover,
-.jasmine-navbar__link.is-active {
-    color: #e9bb82;
-}
-
-.jasmine-navbar__insta {
+.jasmine-navbar__action {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     border: 1px solid rgba(226, 188, 137, .45);
     border-radius: 50%;
     color: #eee7d8;
-    font-size: 16px;
-    transition: all 0.25s ease;
+    font-size: 15px;
+    background: transparent;
+    text-decoration: none;
+    transition: background .25s ease, color .25s ease, border-color .25s ease;
 }
 
-.jasmine-navbar__insta:hover {
+.jasmine-navbar__action:hover {
     background: #e9bb82;
     color: #1c1612;
     border-color: #e9bb82;
 }
 
 @media (max-width: 640px) {
-    .jasmine-navbar__links .jasmine-navbar__link span {
-        display: none;
+    .jasmine-navbar__inner {
+        padding: 10px 14px;
+        gap: 10px;
     }
 
-    .jasmine-navbar__links {
-        gap: 14px;
+    .jasmine-navbar__logo {
+        gap: 9px;
+    }
+
+    .jasmine-navbar__logo-image {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
     }
 
     .jasmine-navbar__logo-main {
-        font-size: 22px;
+        font-size: 21px;
     }
+
+    .jasmine-navbar__logo-sub {
+        font-size: 8px;
+        letter-spacing: 2.4px;
+    }
+
+    .jasmine-navbar__actions {
+        gap: 8px;
+    }
+
+    .jasmine-navbar__action {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 360px) {
+    .jasmine-navbar__logo-image {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+    }
+
+    .jasmine-navbar__logo-main {
+        font-size: 19px;
+    }
+
+    .jasmine-navbar__action {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+.jasmine-navbar--static {
+  position: relative;
+  top: auto;
+  z-index: 1;
 }

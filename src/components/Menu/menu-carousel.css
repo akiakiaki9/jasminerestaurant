@@ -22,24 +22,29 @@
   transform: translateY(-2px);
 }
 
+/* Та же пропорция, что и у карточек блюд */
 .mcarousel__image-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 7;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background: #2a211a;
 }
 
 .mcarousel__image-wrap::after {
   position: absolute;
-  inset: 40% 0 0;
-  background: linear-gradient(180deg, transparent 0%, rgba(16, 12, 10, .35) 45%, rgba(16, 12, 10, .96) 100%);
+  inset: 45% 0 0;
+  background: linear-gradient(180deg,
+      transparent 0%,
+      rgba(16, 12, 10, .25) 40%,
+      rgba(16, 12, 10, .85) 100%);
   content: "";
+  pointer-events: none;
 }
 
 .mcarousel__image {
   object-fit: cover;
-  filter: brightness(.9) saturate(.96);
+  filter: brightness(.95) saturate(.98);
   transition: transform .6s ease;
 }
 
@@ -47,15 +52,13 @@
   transform: scale(1.03);
 }
 
-.mcarousel__info {
-  position: absolute;
-  right: 18px;
-  bottom: 14px;
-  left: 18px;
-  z-index: 1;
+/* Подпись под фото */
+.mcarousel__caption {
+  padding: 12px 16px 14px;
+  background: #211a15;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .mcarousel__cat {
@@ -68,13 +71,13 @@
 .mcarousel__name {
   margin: 0;
   color: #fbf5ec;
-  font: 600 clamp(18px, 3.4vw, 28px)/1.1 "Cormorant Garamond", serif;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, .45);
+  font: 600 clamp(18px, 3vw, 24px)/1.15 "Cormorant Garamond", serif;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+/* Точки-индикаторы */
 .mcarousel__dots {
   position: absolute;
   top: 12px;
@@ -97,6 +100,7 @@
   transform: scale(1.25);
 }
 
+/* Стрелки */
 .mcarousel__nav {
   position: absolute;
   top: 50%;
@@ -142,10 +146,8 @@
     aspect-ratio: 16 / 9;
   }
 
-  .mcarousel__info {
-    right: 14px;
-    bottom: 10px;
-    left: 14px;
+  .mcarousel__caption {
+    padding: 10px 12px 12px;
   }
 
   .mcarousel__name {
@@ -160,5 +162,15 @@
   .mcarousel__dots {
     top: 10px;
     right: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .mcarousel__name {
+    font-size: 16px;
+  }
+
+  .mcarousel__caption {
+    padding: 8px 10px 10px;
   }
 }

@@ -7,7 +7,7 @@ function formatPrice(value) {
     return value.toLocaleString("ru-RU").replace(/\u00A0/g, " ");
 }
 
-export default function TariffCard({ pkg, onDishSelect, imageFallback = "/images/placeholder.png" }) {
+export default function TariffCard({ pkg, onDishSelect }) {
     const isGold = pkg.id === "premium";
 
     return (
@@ -44,19 +44,18 @@ export default function TariffCard({ pkg, onDishSelect, imageFallback = "/images
 
             <div className="tariff__categories">
                 {pkg.categories.map((cat) => {
-                    const isDrinks = cat.name === "Напитки" || cat.name === "Алкогольные напитки";
+                    const isDrinks =
+                        cat.name === "Напитки" || cat.name === "Алкогольные напитки";
 
                     return (
-                        <div
-                            id={`cat-${cat.name}`}
-                            className="tariff-cat"
-                            key={cat.name}
-                        >
+                        <div id={`cat-${cat.name}`} className="tariff-cat" key={cat.name}>
                             <div className="tariff-cat__head">
                                 <h3 className="tariff-cat__title">{cat.name}</h3>
                                 <span className="tariff-cat__rule" />
                                 {cat.selection?.label && (
-                                    <span className="tariff-cat__note">{cat.selection.label}</span>
+                                    <span className="tariff-cat__note">
+                                        {cat.selection.label}
+                                    </span>
                                 )}
                             </div>
 
@@ -64,42 +63,36 @@ export default function TariffCard({ pkg, onDishSelect, imageFallback = "/images
                                 className={`tariff-cat__list ${isDrinks ? "tariff-cat__list--compact" : ""
                                     }`}
                             >
-                                {cat.items.map((item) => {
-                                    const hasImage = Boolean(item.image);
-                                    return (
-                                        <article
-                                            className={`tariff-cat__item ${isDrinks ? "tariff-cat__item--compact" : ""
-                                                } ${hasImage ? "is-clickable" : ""}`}
-                                            key={item.name}
-                                            onClick={() =>
-                                                hasImage &&
-                                                onDishSelect?.({
-                                                    ...item,
-                                                    category: cat.name,
-                                                    packageName: pkg.name,
-                                                })
-                                            }
-                                        >
-                                            {!isDrinks && (
-                                                <div className="tariff-cat__image-wrap">
-                                                    <Image
-                                                        src={hasImage ? item.image : imageFallback}
-                                                        alt={item.name}
-                                                        fill
-                                                        sizes="(max-width: 720px) 44vw, 220px"
-                                                        className="tariff-cat__image"
-                                                    />
-                                                </div>
-                                            )}
-                                            <div className="tariff-cat__body">
-                                                <h4 className="tariff-cat__dish">{item.name}</h4>
-                                                {item.description && (
-                                                    <p className="tariff-cat__desc">{item.description}</p>
-                                                )}
+                                {cat.items.map((item) => (
+                                    <article
+                                        className={`tariff-cat__item ${isDrinks ? "tariff-cat__item--compact" : ""
+                                            }`}
+                                        key={item.name}
+                                        onClick={() =>
+                                            onDishSelect?.({
+                                                ...item,
+                                                category: cat.name,
+                                                packageName: pkg.name,
+                                            })
+                                        }
+                                    >
+                                        {!isDrinks && (
+                                            <div className="tariff-cat__image-wrap">
+                                                <Image
+                                                    src={item.image || "/images/placeholder.png"}
+                                                    alt={item.name}
+                                                    fill
+                                                    sizes="(max-width: 720px) 44vw, 220px"
+                                                    className="tariff-cat__image"
+                                                    unoptimized
+                                                />
                                             </div>
-                                        </article>
-                                    );
-                                })}
+                                        )}
+                                        <div className="tariff-cat__body">
+                                            <h4 className="tariff-cat__dish">{item.name}</h4>
+                                        </div>
+                                    </article>
+                                ))}
                             </div>
                         </div>
                     );

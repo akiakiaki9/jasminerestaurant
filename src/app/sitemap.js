@@ -1,0 +1,11 @@
+
+export default function sitemap() {
+    return [
+        {
+            url: "https://www.jasminerestaurant.uz/",
+            lastModified: new Date(),
+            changeFrequency: "weekly",
+            priority: 1,
+        },
+    ];
+}

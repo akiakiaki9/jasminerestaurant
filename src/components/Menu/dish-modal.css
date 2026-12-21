@@ -147,3 +147,9 @@
         border-radius: 22px;
     }
 }
+
+.dish-modal__price {
+    margin: 10px 0 0;
+    color: #e9bb82;
+    font: 600 22px/1.1 "Cormorant Garamond", serif;
+}
