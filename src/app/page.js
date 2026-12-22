@@ -89,7 +89,7 @@ export default function HomePage() {
                   fill
                   sizes="(max-width: 720px) 50vw, 33vw"
                   className="home-gallery__image"
-                  unoptimized
+                  loading="lazy"
                 />
               </figure>
             ))}
