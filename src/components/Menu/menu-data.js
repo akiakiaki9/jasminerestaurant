@@ -19,7 +19,7 @@ export const menu = [
     { id: 18, category: "Салаты", name: "Цезарь с креветками", description: "Креветки, айсберг, помидоры черри, сухарики, сыр пармезан, перепелиные яйца.", price: 100000, image: "/images/placeholder.png" },
     { id: 19, category: "Салаты", name: "Хрустящий баклажан", description: "Баклажаны, микс салатов с рукколой, помидоры черри, соус крем-чиз, кедровые орехи.", price: 65000, image: "/images/19.png" },
     { id: 20, category: "Салаты", name: "Свежий с сюзьмой", description: "Помидоры, огурцы, зелень, красный лук, петрушка, сюзьма.", price: 40000, image: "/images/menu/20.png" },
-    { id: 21, category: "Салаты", name: "Оливье с ростбифом", description: "Ростбиф, отварной картофель, варёная морковь, зелёный горошек, маринованные огурцы.", price: 70000, image: "/images/placeholder.png" },
+    { id: 21, category: "Салаты", name: "Оливье с ростбифом", description: "Ростбиф, отварной картофель, варёная морковь, зелёный горошек, маринованные огурцы.", price: 70000, image: "/images/menu/21.png" },
 
     { id: 22, category: "Первые блюда", name: "Солянка мясная", description: "Мясные копчёности, оливки, постное мясо.", price: 45000, image: "/images/menu/22.png" },
     { id: 23, category: "Первые блюда", name: "Грибной крем-суп", description: "Шампиньоны, вешенки, оливки, сливочное масло.", price: 30000, image: "/images/menu/23.png" },
@@ -66,10 +66,10 @@ export const menu = [
     { id: 58, category: "Нарезки", name: "Мясное ассорти", description: "Казы из конины, язык, куриные казы, буженина «Крокодил», рулет «Арча», помидоры черри.", price: 250000, image: "/images/menu/58.png" },
     { id: 59, category: "Нарезки", name: "Овощное ассорти", description: "Огурцы, помидоры, разноцветный болгарский перец, лук, кинза, листья салата, брынза, чеснок.", price: 100000, image: "/images/menu/59.png" },
     { id: 60, category: "Нарезки", name: "Фруктовое ассорти", description: "Яблоко, груша, банан, мандарин, ананас, манго, виноград, киви, апельсин, драгон.", price: 250000, image: "/images/placeholder.png" },
-    { id: 61, category: "Нарезки", name: "Рыбное ассорти", description: "Лосось, сельдь, шпроты, скумбрия, палтус, листья салата, маслины, оливки.", price: 300000, image: "/images/placeholder.png" },
+    { id: 61, category: "Нарезки", name: "Рыбное ассорти", description: "Лосось, сельдь, шпроты, скумбрия, палтус, листья салата, маслины, оливки.", price: 300000, image: "/images/menu/61.png" },
 
-    { id: 62, category: "Национальные блюда", name: "Мясной сет стандарт", description: "", price: 720000, image: "/images/placeholder.png" },
-    { id: 63, category: "Национальные блюда", name: "Мясной сет премиум", description: "", price: 850000, image: "/images/placeholder.png" },
+    { id: 62, category: "Национальные блюда", name: "Мясной сет стандарт", description: "", price: 720000, image: "/images/menu/62.png" },
+    { id: 63, category: "Национальные блюда", name: "Мясной сет премиум", description: "", price: 850000, image: "/images/menu/63.png" },
     { id: 64, category: "Национальные блюда", name: "Вагури из баранины (500 г)", description: "", price: 180000, image: "/images/placeholder.png" },
     { id: 65, category: "Национальные блюда", name: "Вагури из корейки (500 г)", description: "", price: 180000, image: "/images/placeholder.png" },
     { id: 66, category: "Национальные блюда", name: "Вагури из говядины (500 г)", description: "", price: 250000, image: "/images/placeholder.png" },
