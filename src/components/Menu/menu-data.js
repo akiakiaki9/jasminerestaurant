@@ -24,7 +24,7 @@ export const menu = [
     { id: 22, category: "Первые блюда", name: "Солянка мясная", description: "Мясные копчёности, оливки, постное мясо.", price: 45000, image: "/images/menu/22.png" },
     { id: 23, category: "Первые блюда", name: "Грибной крем-суп", description: "Шампиньоны, вешенки, оливки, сливочное масло.", price: 30000, image: "/images/menu/23.png" },
     { id: 24, category: "Первые блюда", name: "Чечевичный крем-суп", description: "Чечевица, морковь, сливки, орегано, сливочное масло.", price: 30000, image: "/images/menu/24.png" },
-    { id: 25, category: "Первые блюда", name: "Суп с фрикадельками и домашней лапшой", description: "Фрикадельки, говяжий бульон, домашняя лапша, отварной картофель.", price: 30000, image: "/images/menu/25.png" },
+    { id: 25, category: "Первые блюда", name: "Суп с фрикадельками и домашней лапшой", description: "Фрикадельки, говяжий бульон, домашняя лапша, отварной картофель.", price: 30000, image: "/images/placeholder.png" },
     { id: 26, category: "Первые блюда", name: "Борщ оригинальный", description: "Суп, бараний курдюк, сметана, микс зелени.", price: 50000, image: "/images/menu/26.png" },
     { id: 27, category: "Первые блюда", name: "Суп с тушёнкой", description: "Суп, тушёное мясо, лук.", price: 60000, image: "/images/menu/27.png" },
 
